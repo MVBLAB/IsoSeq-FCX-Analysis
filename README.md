@@ -17,3 +17,6 @@
 | FLAIR    | [flair_modules](./jobs/flair_modules/)         | [Flair](https://flair.readthedocs.io/en/latest/modules.html) |
 | Other    | [miscellaneous](./jobs/miscellaneous/) | NA          |
 
+### 2. Differential Analysis
+
+### 3. Figure Generation

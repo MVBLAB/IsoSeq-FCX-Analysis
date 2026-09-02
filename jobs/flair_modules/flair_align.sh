@@ -1,1 +1,1 @@
-flair align -r flnc/${1}.flnc.fq.gz -g human_GRCh38.fasta -o $1
+flair align -r /path/to/flnc.fastq -g /path/to/reference -o /path/to/output

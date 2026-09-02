@@ -1,1 +1,1 @@
-flair quantify --reads_manifest reads_manifest --isoforms $1.isoforms.only.fa --output $1 --threads 50 --temp_dir ${tempdir}
+flair quantify --reads_manifest /path/to/reads_manifest --isoforms /path/to/input/fasta --output /path/to/output --threads 50 --temp_dir /path/to/tempdir
