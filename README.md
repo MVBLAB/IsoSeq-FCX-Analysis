@@ -11,8 +11,8 @@
 
 ## 1. Long-read RNAseq Processing: [IsoSeq_Process](IsoSeq_Process.txt)
 
-| Workflow | Link          | Web Link    |
-| -------- |:-------------:| ----------: |
+| Workflow | Job Scripts   | Web Link    |
+| -------- | ------------- | ----------- |
 | IsoSeq   | [isoseq_tools](./jobs/isoseq_tools/)  | [isoseq.how](https://isoseq.how/) |
 | FLAIR    | [flair](./jobs/flair/)         | [Flair](https://flair.readthedocs.io/en/latest/modules.html) |
 | Other    | [miscellaneous](./jobs/miscellaneous/) | NA          |
