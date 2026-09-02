@@ -13,12 +13,7 @@
 
 | Workflow | Link          | Web Link    |
 | -------- |:-------------:| ----------: |
-| IsoSeq   | isoseq_tools(./jobs/isoseq_tools/)  | isoseq.how(https://isoseq.how/) |
-| FLAIR    | flair(./jobs/flair/)         | Flair(https://flair.readthedocs.io/en/latest/modules.html) |
-| Other    | miscellaneous(./jobs/miscellaneous/) | NA          |
+| IsoSeq   | [isoseq_tools](./jobs/isoseq_tools/)  | [isoseq.how](https://isoseq.how/) |
+| FLAIR    | [flair](./jobs/flair/)         | [Flair](https://flair.readthedocs.io/en/latest/modules.html) |
+| Other    | [miscellaneous](./jobs/miscellaneous/) | NA          |
 
-
-
-### - Jobs(./jobs)
-#### IsoSeq:  [IsoSeq Tools Job Scripts](./jobs/isoseq_tools/)
-#### FLAIR:  [FLAIR Job Scripts](./jobs/flair/)
