@@ -1,0 +1,119 @@
+# Overview of jobs submitted and additional shell commands run for long-read RNAseq processing and integration with short-read RNAseq.
+## This file contains generic versions of scripts suitable to be shared publicly, so any lines related to file structure (e.g., mkdir, cd), that contain file paths/directories, and/or job submission information have been removed.
+### All analyses occurred on the Mayo Clinic High Performance Computing Cluster and were submitted as jobs via slurm. Corresponding shell scripts that were submitted are located in the jobs folder.
+
+#### Step 1 - Generate CCS reads
+sbatch ccs_all.sh
+
+#### Step 2 - Filter all ccs files using bamtools
+sbatch bamtools_filter.sh
+
+#### Step 3 - Index Files
+conda activate py3_env
+sbatch pbindex.sh
+
+#### Step 4 - Run lima to demux
+sbatch lima.sh
+
+#### Step 5 - Run refine to trim poly A
+sbatch refine.sh
+
+#### Step 6 - Convert to fastq
+sbatch bam2fq.sh
+gzip *.fastq
+
+#### Step 7 - Flair Align
+sbatch flair_align.sh
+
+#### Step 8 - Flair Correct with Short-Read Junction Support
+##### Prepare short reads
+sh junctions_from_sam_batch_submitting.sh
+sbatch flair_correct.sh
+sh chrom_split.sh
+
+#### Step 9 - Flair Collapse
+sbatch flair_collapse.sh
+
+#### Step 10 - Flair Quantify
+##### First need to get the transcripts
+cut -f4 ${chr}.isoforms.final.only.bed > ${chr}.isoform.ids
+grep -F -f  ${chr}.isoform.ids -A1 ${chr}.final.isoforms.fa > ${chr}.final.isoforms.only.fa
+##### Quantify
+sbatch flair_quantify.sh $chr
+
+#### Step 11 - Merge chromosomes
+head -1 chr1.counts.tsv > merged.counts.tsv
+while read line; do tail -n +2 $line.counts.tsv >> merged.counts.tsv; done < chromosomes
+cat *.isoforms.final.only.gtf > merged.isoforms.gtf
+cat *.final.isoforms.only.fa > merged.isoforms.fa
+
+#### Step 12 - Run SQANTI3
+##### Edit files for comaptibility
+vim merged.counts.tsv ## change "id" to "superPBID"
+python sqanti3_qc.py merged.isoforms.gtf gencode.v44.annotation.gtf human_GRCh38.fasta --force_id_ignore --fl_count merged.counts.tsv --report both -d sqanti3 -o sqanti3
+##### Rules Filter
+python3 sqanti3_filter.py rules -j rules.json sqanti3_classification.txt --isoforms sqanti3_corrected.fasta --gtf sqanti3_corrected.gtf -o filter_final
+
+#### Step 13 - Run kallisto requantification
+##### Index kallisto file
+kallisto index -i fcx_filtered_lr.idx filter_final.filtered.fasta
+#####Need to run with bootstraps in order to run differential expression with sleuth, which is what is recommended to use after kallisto
+sbatch kallisto_quant_aftersqanti.sh
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
