@@ -11,7 +11,7 @@ Long-read RNAseq of Human Frontal Cortex Brain Tissue
 # Analysis Pages
 
 ## 1. Long-read RNAseq Processing
-- [IsoSeq_Processs.sh
+- [IsoSeq_Process.sh](IsoSeq_Process.sh)
 
 ### Jobs
 
