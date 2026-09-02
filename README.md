@@ -1,4 +1,4 @@
-# IsoSeq-FCX-Analysis
+## IsoSeq-FCX-Analysis
 ### September 2nd, 2026
 
 ### Long-read RNAseq of Human Frontal Cortex Brain Tissue
@@ -9,7 +9,7 @@
 
 ## Analysis Pages
 
-## 1. Long-read RNAseq Processing: [IsoSeq_Process](IsoSeq_Process.txt)
+### 1. Long-read RNAseq Processing(IsoSeq_Process.txt)
 
 | Workflow | Job Scripts   | Web Link    |
 | -------- | ------------- | ----------- |
