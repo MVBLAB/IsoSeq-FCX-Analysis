@@ -1,0 +1,4 @@
+data/fcx_isoseq_lr_filtered.gtf filter=lfs diff=lfs merge=lfs -text
+data/fcx_isoseq_lr_filtered.fa filter=lfs diff=lfs merge=lfs -text
+data/fcx_isoseq_integrated_filtered_counts.txt filter=lfs diff=lfs merge=lfs -text
+data/fcx_isoseq_lronly_filtered_counts.tsv filter=lfs diff=lfs merge=lfs -text
