@@ -1,1 +1,1 @@
-ccs $1 ${1}_ccs.bam --report-file ${1}_ccs.report.txt --all --num-threads 100
+ccs ${sample} ${sample}_ccs.bam --report-file ${sample}_ccs.report.txt --all --num-threads 100

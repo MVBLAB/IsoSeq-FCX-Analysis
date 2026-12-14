@@ -1,1 +1,1 @@
-lima ${1}_ccs.filt.bam resources/$2 ${1}.fl.bam --isoseq --peek-guess
+lima ${sample}_ccs.filt.bam resources/${barcode_file} ${sample}.fl.bam --isoseq --peek-guess
