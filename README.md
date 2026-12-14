@@ -16,7 +16,3 @@
 | IsoSeq   | [isoseq_tools](./jobs/isoseq_tools/)  | [isoseq.how](https://isoseq.how/) |
 | FLAIR    | [flair_modules](./jobs/flair_modules/)         | [Flair](https://flair.readthedocs.io/en/latest/modules.html) |
 | Other    | [miscellaneous](./jobs/miscellaneous/) | NA          |
-
-### 2. Differential Analysis
-
-### 3. Shiny App
