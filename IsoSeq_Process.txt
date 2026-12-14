@@ -54,7 +54,18 @@ python sqanti3_qc.py merged.isoforms.gtf gencode.v44.annotation.gtf human_GRCh38
 ##### Rules Filter
 python3 sqanti3_filter.py rules -j rules.json sqanti3_classification.txt --isoforms sqanti3_corrected.fasta --gtf sqanti3_corrected.gtf -o filter_final
 
-#### Step 13 - Run kallisto requantification
+#### Step 13 - Filter files to include only novel transcripts that are expressed in at least 3 samples 
+Rscript filter_lr_novel_counts.R
+##### Get IDs to filter fasta file for only transcripts that pass filter (need transcript_gene)
+cut -f1 merged.counts.tsv > all.counts.ids
+while read line; do grep $line all.counts.ids >> tx_gene_ids_novel_filt; done < txids_novel_filt
+##### Filter GTF File
+gffread merged.isoforms.gtf --ids txids_novel_filt -T -o merged.isoforms.sq.novel.filtered.gtf #Input gtf from collapse
+##### Filter FASTA File
+seqtk subseq merged.isoforms.fa tx_gene_ids_novel_filt > merged.isoforms.txcounts.sq.novel.filered.fa #Input FASTA from collapse
+
+
+#### Step 14 - Run kallisto requantification
 ##### Index kallisto file
 kallisto index -i fcx_filtered_lr.idx filter_final.filtered.fasta
 #####Need to run with bootstraps in order to run differential expression with sleuth, which is what is recommended to use after kallisto

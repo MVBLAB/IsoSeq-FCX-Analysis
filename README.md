@@ -19,4 +19,4 @@
 
 ### 2. Differential Analysis
 
-### 3. Figure Generation
+### 3. Shiny App
