@@ -1,5 +1,5 @@
 ## IsoSeq-FCX-Analysis
-### September 2nd, 2026
+### * Last Updated: December 14th, 2026 **
 
 ### Long-read RNAseq of Human Frontal Cortex Brain Tissue
 
